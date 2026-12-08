@@ -1,6 +1,6 @@
 # unreal-mcp-bridge (Python)
 
-Python MCP server that bridges MCP-compatible clients (e.g. Claude) to Unreal Editor
+Python MCP server that bridges MCP-compatible clients (e.g. Claude, Antigravity) to Unreal Editor
 via JSON-RPC 2.0 over TCP.
 
 ## Install
@@ -28,3 +28,9 @@ unreal-mcp-bridge
 
 The server connects to a running UE Editor instance and exposes all registered
 MCP tools over stdio for any MCP-compatible client.
+
+Register with Antigravity:
+
+```powershell
+agy mcp add --env UMCP_PORT=30100 unreal unreal-mcp-bridge
+```

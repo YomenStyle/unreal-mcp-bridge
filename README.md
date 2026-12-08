@@ -5,7 +5,7 @@ JSON-RPC 2.0 over TCP bridge between Unreal Editor and MCP (Model Context Protoc
 ## Architecture
 
 ```
-MCP Client (Claude, etc.)
+MCP Client (Claude, Antigravity, etc.)
         |  stdio
   Python MCP Server (FastMCP)
         |  TCP JSON-RPC 2.0
@@ -179,6 +179,30 @@ The server connects to the running UE Editor and exposes MCP tools over stdio fo
 ## Claude Desktop Integration
 
 Add to `claude_desktop_config.json`:
+```json
+{
+  "mcpServers": {
+    "unreal": {
+      "command": "unreal-mcp-bridge",
+      "env": {
+        "UMCP_PORT": "30100"
+      }
+    }
+  }
+}
+```
+
+## Antigravity Integration
+
+Register via the `agy` CLI:
+```powershell
+agy mcp add --env UMCP_PORT=30100 unreal unreal-mcp-bridge
+# or without console-script entry point:
+# agy mcp add --env UMCP_PORT=30100 unreal python -m unreal_mcp_bridge.server
+agy mcp list
+```
+
+Or add directly to `~/.gemini/config/mcp_config.json`:
 ```json
 {
   "mcpServers": {
